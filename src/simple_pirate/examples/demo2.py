@@ -2,16 +2,15 @@ import pprint
 
 import numpy as np
 
-from simple_pirate import simplepir
+from simple_pirate import serde, simplepir
 from simple_pirate.parameters import solve_system_parameters
-from simple_pirate import serde
 
 strings = [
     "wow",
     "hey",
     "cryptography",
     "yhpargotpyrc",
-    "private information retreival",
+    "private information retrieval",
     "is cool",
     "is lame",
     "does it work?",
@@ -54,8 +53,10 @@ def main():
         state, query = client.query(i)
         answer = server.answer([query])
         got = client.recover_large_record(state, answer[0])
-        got = serde.uint64_list_to_str(got)
-        got = serde.unpad_zeros(got)
+        raw = serde.uint64_list_to_bytes(got)
+        got = serde.unpad_zeros(raw, require_multiple=bits_per_entry // 8).decode(
+            "utf8"
+        )
         assert got == want
 
     print("Done")

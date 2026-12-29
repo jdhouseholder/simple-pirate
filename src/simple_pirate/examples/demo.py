@@ -3,12 +3,12 @@ import pprint
 import numpy as np
 
 from simple_pirate import simplepir
-from simple_pirate.parameters import solve_system_parameters
 from simple_pirate.demo_utils import random_db
+from simple_pirate.parameters import solve_system_parameters
 
 
 def main():
-    entries = 10_000_000  # 1024
+    entries = 128
     bits_per_entry = 64 * 34
     n = bits_per_entry // 64
 
